@@ -1,0 +1,102 @@
+========================================================
+DATASET INFORMATION
+========================================================
+
+DATASET NAME:
+TMDB Movie Dataset v11
+
+SOURCE:
+TMDB (The Movie Database)
+
+FILE NAME:
+TMDB_movie_dataset_v11.csv
+
+TOTAL ROWS:
+1,048,576
+
+DATASET TYPE:
+Movie Metadata Dataset
+
+PROJECT PURPOSE:
+Used for movie revenue prediction and popularity prediction
+in the Story_AI_3.0 project.
+
+========================================================
+TARGET VARIABLES
+========================================================
+
+1. revenue
+-> Used for revenue prediction
+
+2. popularity
+-> Used for popularity prediction
+
+========================================================
+TOTAL ATTRIBUTES USED
+========================================================
+
+1. title
+2. original_language
+3. release_date
+4. runtime
+5. budget
+6. revenue
+7. popularity
+8. vote_average
+9. vote_count
+10. genres
+11. production_companies
+12. production_countries
+13. spoken_languages
+14. status
+15. tagline
+16. overview
+17. keywords
+18. homepage
+19. imdb_id
+20. adult
+
+
+
+========================================================
+IMPORTANT FEATURES USED FOR REVENUE AND POPULARITY PREDICTION 
+========================================================
+1.budget
+2.runtime
+3.adult
+4.original_language
+5.spoken_languages
+6.genres
+7.release_date
+8.production_companies
+9.production_countries
+
+========================================================
+DATA PREPROCESSING AND TRAINING
+========================================================
+Refer files train_revenue.py and train_popularity.py
+
+========================================================
+MACHINE LEARNING TASK TYPE
+========================================================
+
+Task Type:
+Supervised Machine Learning
+
+Problem Category:
+Regression
+
+Prediction Targets:
+1. Movie Revenue Prediction
+2. Movie Popularity Prediction
+
+Evaluation Metric:
+R² Score (Coefficient of Determination)
+
+
+========================================================
+OUTPUT OF TRAINING FILES
+========================================================
+Refer files revenue_output.txt and popularity_output.txt
+
+

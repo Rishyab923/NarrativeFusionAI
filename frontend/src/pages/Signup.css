@@ -1,0 +1,232 @@
+/* ---------- GLOBAL ---------- */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Poppins", sans-serif;
+    background: #0a0a14;
+}
+
+/* ---------- CONTAINER ---------- */
+.signup-container {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: linear-gradient(-45deg,
+            #0a0a14,
+            #1a1a2e,
+            #16213e,
+            #0f3460);
+    background-size: 400% 400%;
+    animation: bgFlow 12s ease infinite;
+
+    position: relative;
+    overflow: hidden;
+}
+
+/* Animated background */
+@keyframes bgFlow {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* ---------- FLOATING LIGHTS ---------- */
+.signup-container::before,
+.signup-container::after {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    filter: blur(100px);
+}
+
+.signup-container::before {
+    background: rgba(0, 255, 255, 0.25);
+    top: -50px;
+    left: -50px;
+    animation: float1 10s infinite alternate;
+}
+
+.signup-container::after {
+    background: rgba(255, 0, 255, 0.25);
+    bottom: -50px;
+    right: -50px;
+    animation: float2 12s infinite alternate;
+}
+
+@keyframes float1 {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(80px);
+    }
+}
+
+@keyframes float2 {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-80px);
+    }
+}
+
+/* ---------- GLASS CARD ---------- */
+.signup-glass {
+    width: 350px;
+    padding: 40px;
+    border-radius: 20px;
+
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(25px);
+
+    border: 1px solid rgba(255, 255, 255, 0.1);
+
+    text-align: center;
+    color: white;
+
+    box-shadow:
+        0 0 40px rgba(0, 255, 255, 0.2),
+        0 0 80px rgba(255, 0, 255, 0.1);
+
+    animation: fadeIn 1s ease;
+}
+
+/* Fade animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ---------- TITLES ---------- */
+.signup-title {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin-bottom: 5px;
+
+    background: linear-gradient(90deg, #00f7ff, #ff00ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.signup-subtitle {
+    margin-bottom: 25px;
+    color: #ccc;
+}
+
+/* ---------- INPUT FIELDS ---------- */
+.signup-input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+
+    border-radius: 10px;
+    border: none;
+
+    background: rgba(255, 255, 255, 0.08);
+    color: white;
+
+    outline: none;
+    transition: all 0.3s ease;
+
+    box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.05);
+}
+
+/* Placeholder */
+.signup-input::placeholder {
+    color: #aaa;
+}
+
+/* Focus effect */
+.signup-input:focus {
+    transform: scale(1.03);
+    box-shadow:
+        0 0 10px #00f7ff,
+        0 0 20px #00f7ff;
+}
+
+/* ---------- BUTTON ---------- */
+.signup-btn {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+
+    border: none;
+    border-radius: 25px;
+
+    font-size: 1rem;
+    font-weight: bold;
+    color: white;
+
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    background: linear-gradient(45deg, #00f7ff, #8a2be2);
+}
+
+/* Hover */
+.signup-btn:hover {
+    transform: scale(1.08);
+    box-shadow:
+        0 0 20px #00f7ff,
+        0 0 40px #8a2be2;
+}
+
+/* Disabled */
+.signup-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* ---------- FOOTER ---------- */
+.signup-footer {
+    margin-top: 20px;
+    font-size: 0.9rem;
+    color: #bbb;
+}
+
+.signup-footer span {
+    color: #00f7ff;
+    margin-left: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.signup-footer span:hover {
+    text-decoration: underline;
+    color: #ff00ff;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 480px) {
+    .signup-glass {
+        width: 90%;
+        padding: 25px;
+    }
+
+    .signup-title {
+        font-size: 2rem;
+    }
+}

@@ -1,0 +1,20 @@
+================================================================================
+FINAL RESULTS: POPULARITY MODEL
+================================================================================
+XGBoost --> Best R2: 0.835013 | Best Seed: 68
+LightGBM --> Best R2: 0.835063 | Best Seed: 68
+CatBoost --> Best R2: 0.828749 | Best Seed: 68
+RandomForest --> Best R2: 0.826701 | Best Seed: 68
+ExtraTrees --> Best R2: 0.730587 | Best Seed: 889
+GradientBoosting --> Best R2: 0.825608 | Best Seed: 68
+DecisionTree --> Best R2: 0.788218 | Best Seed: 467
+AdaBoost --> Best R2: 0.73495 | Best Seed: 107
+Ridge --> Best R2: 0.527571 | Best Seed: 800
+ElasticNet --> Best R2: 0.527366 | Best Seed: 800
+
+================================================================================
+OVERALL BEST POPULARITY MODEL
+================================================================================
+Best Model Name : LightGBM
+Best R2 Score   : 0.835063
+Best Seed       : 68

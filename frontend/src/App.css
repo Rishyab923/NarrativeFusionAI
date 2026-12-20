@@ -1,0 +1,44 @@
+/* 
+   The asterisk (*) is a universal selector. 
+   It applies these styles to EVERY element on the webpage. 
+*/
+* {
+  margin: 0; /* Removes default browser spacing outside elements */
+  padding: 0; /* Removes default browser spacing inside elements */
+  box-sizing: border-box; /* Ensures padding/borders don't increase the total width/height of elements */
+  font-family: "Segoe UI", sans-serif; /* Sets a clean, modern default font for all text */
+}
+
+/* Styles applied specifically to the main body of the webpage */
+body {
+  background: #0f172a; /* Sets the default background color to a dark blue/slate color */
+  color: white; /* Sets the default text color to white for contrast against the dark background */
+}
+
+/* Styles applied to all button elements */
+button {
+  cursor: pointer; /* Changes the mouse arrow to a pointing hand when hovering over buttons */
+}
+
+/* Styles applied to all text inputs and multi-line text areas */
+input,
+textarea {
+  font-family: inherit; /* Tells inputs to use the "Segoe UI" font defined in the * selector above, instead of their ugly default font */
+}
+
+/*
+ * =====================================================================
+ * SUMMARY OF App.css
+ * =====================================================================
+ * Purpose: This file contains the global CSS (Cascading Style Sheets) rules 
+ *          that apply to the entire React application.
+ * 
+ * Main Functionality: 
+ * 1. It acts as a "CSS Reset", removing inconsistent default browser margins and paddings.
+ * 2. It sets up the core dark-mode theme by defining the default background 
+ *    color (`#0f172a`) and text color (`white`).
+ * 
+ * Connection: This file is imported directly into `App.jsx`, ensuring these 
+ *             baseline styles are loaded before any page-specific styles.
+ * =====================================================================
+ */

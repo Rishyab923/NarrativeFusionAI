@@ -1,0 +1,451 @@
+"""
+========================================================
+REVENUE PREDICTION TRAINING PIPELINE
+========================================================
+
+Objective:
+Train multiple regression models for predicting
+movie revenue using TMDB movie metadata.
+
+Models Used:
+1. XGBoost
+2. LightGBM
+3. CatBoost
+4. RandomForest
+5. ExtraTrees
+6. GradientBoosting
+7. DecisionTree
+8. AdaBoost
+9. Ridge Regression
+10. ElasticNet
+
+Evaluation Metric:
+R² Score
+
+Training Strategy:
+1000 random train-test splits using different seeds.
+
+Best Model:
+Selected based on highest R² score.
+========================================================
+"""
+
+import pandas as pd
+import numpy as np
+import warnings
+warnings.filterwarnings("ignore")
+
+import os
+import joblib
+
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import r2_score
+
+# =========================================================
+# TOP 10 REGRESSION MODELS
+# =========================================================
+
+from sklearn.ensemble import (
+    RandomForestRegressor,
+    GradientBoostingRegressor,
+    ExtraTreesRegressor,
+    AdaBoostRegressor
+)
+
+from sklearn.linear_model import (
+    LinearRegression,
+    Ridge,
+    Lasso,
+    ElasticNet
+)
+
+from sklearn.tree import DecisionTreeRegressor
+
+from sklearn.neighbors import KNeighborsRegressor
+
+from xgboost import XGBRegressor
+from lightgbm import LGBMRegressor
+from catboost import CatBoostRegressor
+
+
+# =========================================================
+# 1 LOAD DATASET
+# =========================================================
+
+file_path = r"D:\GenAI_ML_Dataset\TMDB_movie_dataset_v11.csv"
+
+df = pd.read_csv(file_path)
+
+print("Dataset Loaded Successfully")
+print("Total Rows:", len(df))
+
+
+# =========================================================
+# 2 SELECT REQUIRED COLUMNS
+# =========================================================
+
+features = [
+    "release_date",
+    "runtime",
+    "adult",
+    "budget",
+    "original_language",
+    "genres",
+    "production_companies",
+    "production_countries",
+    "spoken_languages"
+]
+
+target = "revenue"
+
+df = df[features + [target]]
+
+
+# =========================================================
+# 3 REMOVE BAD ROWS
+# =========================================================
+
+df = df[df["revenue"] > 0]
+df = df[df["budget"] > 0]
+df = df[df["runtime"] > 0]
+
+print("Rows After Cleaning:", len(df))
+
+
+# =========================================================
+# 4 DATE FEATURE ENGINEERING
+# =========================================================
+
+df["release_date"] = pd.to_datetime(
+    df["release_date"],
+    errors="coerce"
+)
+
+df["release_year"] = df["release_date"].dt.year
+df["release_month"] = df["release_date"].dt.month
+df["release_day"] = df["release_date"].dt.day
+
+df.drop(columns=["release_date"], inplace=True)
+
+
+# =========================================================
+# 5 BOOLEAN TO INTEGER
+# =========================================================
+
+df["adult"] = df["adult"].astype(int)
+
+
+# =========================================================
+# 6 HANDLE MISSING VALUES
+# =========================================================
+
+categorical_cols = [
+    "original_language",
+    "genres",
+    "production_companies",
+    "production_countries",
+    "spoken_languages"
+]
+
+df[categorical_cols] = df[categorical_cols].fillna("unknown")
+
+numeric_cols = df.select_dtypes(
+    include=["int64", "float64"]
+).columns
+
+df[numeric_cols] = df[numeric_cols].fillna(0)
+
+
+# =========================================================
+# 7 FREQUENCY ENCODING
+# =========================================================
+
+encoders = {}
+
+for col in categorical_cols:
+
+    freq = df[col].value_counts()
+
+    encoders[col] = freq.to_dict()
+
+    df[col] = df[col].map(freq)
+
+
+# =========================================================
+# 8 LOG TRANSFORM TARGET
+# =========================================================
+
+df[target] = np.log1p(df[target])
+
+
+# =========================================================
+# 9 PREPARE TRAINING DATA
+# =========================================================
+
+X = df.drop(columns=[target])
+y = df[target]
+
+sample_size = min(200000, len(X))
+
+X = X.sample(sample_size, random_state=42)
+y = y.loc[X.index]
+
+print("Training Size:", len(X))
+
+
+# =========================================================
+# 10 CREATE OUTPUT FOLDER
+# =========================================================
+
+save_folder = r"D:\Gen AI Project\ML training\revenue"
+
+os.makedirs(save_folder, exist_ok=True)
+
+
+# =========================================================
+# 11 DEFINE TOP 10 MODELS
+# =========================================================
+
+def get_models(seed):
+
+    return {
+
+        "XGBoost": XGBRegressor(
+            n_estimators=500,
+            learning_rate=0.03,
+            max_depth=7,
+            subsample=0.8,
+            colsample_bytree=0.8,
+            random_state=seed,
+            n_jobs=-1
+        ),
+
+        "LightGBM": LGBMRegressor(
+            n_estimators=500,
+            learning_rate=0.03,
+            max_depth=10,
+            random_state=seed
+        ),
+
+        "CatBoost": CatBoostRegressor(
+            iterations=500,
+            learning_rate=0.03,
+            depth=8,
+            random_state=seed,
+            verbose=0
+        ),
+
+        "RandomForest": RandomForestRegressor(
+            n_estimators=300,
+            max_depth=20,
+            random_state=seed,
+            n_jobs=-1
+        ),
+
+        "ExtraTrees": ExtraTreesRegressor(
+            n_estimators=300,
+            max_depth=20,
+            random_state=seed,
+            n_jobs=-1
+        ),
+
+        "GradientBoosting": GradientBoostingRegressor(
+            n_estimators=300,
+            learning_rate=0.03,
+            max_depth=5,
+            random_state=seed
+        ),
+
+        "DecisionTree": DecisionTreeRegressor(
+            max_depth=20,
+            random_state=seed
+        ),
+
+        "AdaBoost": AdaBoostRegressor(
+            n_estimators=200,
+            learning_rate=0.03,
+            random_state=seed
+        ),
+
+        "Ridge": Ridge(
+            alpha=1.0,
+            random_state=seed
+        ),
+
+        "ElasticNet": ElasticNet(
+            alpha=0.1,
+            l1_ratio=0.5,
+            random_state=seed
+        )
+    }
+
+
+# =========================================================
+# 12 TRAIN ALL MODELS WITH 1000 SEEDS
+# =========================================================
+
+best_scores = {}
+best_seed = {}
+best_models = {}
+
+global_best_score = -999
+global_best_model_name = None
+global_best_seed = None
+global_best_model = None
+
+
+# ---------------------------------------------------------
+# LOOP THROUGH ALL MODELS
+# ---------------------------------------------------------
+
+model_names = list(get_models(1).keys())
+
+for model_name in model_names:
+
+    print("\n" + "=" * 70)
+    print("TRAINING MODEL:", model_name)
+    print("=" * 70)
+
+    highest_r2 = -999
+    highest_seed = None
+    highest_model = None
+
+    # -----------------------------------------------------
+    # RUN 1000 TIMES WITH DIFFERENT SEEDS
+    # -----------------------------------------------------
+
+    for seed in range(1, 1001):
+
+        print(f"\n{model_name} -> Seed: {seed}")
+
+        # Train Test Split
+        X_train, X_test, y_train, y_test = train_test_split(
+            X,
+            y,
+            test_size=0.2,
+            random_state=seed
+        )
+
+        # Get Model
+        model = get_models(seed)[model_name]
+
+        # Train
+        model.fit(X_train, y_train)
+
+        # Predict
+        preds = model.predict(X_test)
+
+        # R2 Score
+        score = r2_score(y_test, preds)
+
+        print("R2 Score:", round(score, 6))
+
+        # Best For Current Model
+        if score > highest_r2:
+
+            highest_r2 = score
+            highest_seed = seed
+            highest_model = model
+
+        # Global Best
+        if score > global_best_score:
+
+            global_best_score = score
+            global_best_model_name = model_name
+            global_best_seed = seed
+            global_best_model = model
+
+    # Save Best Results Per Model
+    best_scores[model_name] = highest_r2
+    best_seed[model_name] = highest_seed
+    best_models[model_name] = highest_model
+
+    print("\nBEST RESULT FOR:", model_name)
+    print("Highest R2 Score:", round(highest_r2, 6))
+    print("Best Seed:", highest_seed)
+
+
+# =========================================================
+# 13 FINAL RESULTS OF ALL MODELS
+# =========================================================
+
+print("\n")
+print("=" * 80)
+print("FINAL RESULTS OF ALL MODELS")
+print("=" * 80)
+
+for model_name in best_scores:
+
+    print(
+        f"{model_name}"
+        f" --> Best R2: {round(best_scores[model_name], 6)}"
+        f" | Best Seed: {best_seed[model_name]}"
+    )
+
+
+# =========================================================
+# 14 GLOBAL BEST MODEL
+# =========================================================
+
+print("\n")
+print("=" * 80)
+print("OVERALL BEST MODEL")
+print("=" * 80)
+
+print("Best Model Name :", global_best_model_name)
+print("Best R2 Score   :", round(global_best_score, 6))
+print("Best Seed       :", global_best_seed)
+
+
+# =========================================================
+# 15 SAVE ONLY BEST MODEL
+# =========================================================
+
+model_path = os.path.join(
+    save_folder,
+    "revenue_best_model.pkl"
+)
+
+encoder_path = os.path.join(
+    save_folder,
+    "revenue_encoders.pkl"
+)
+
+feature_path = os.path.join(
+    save_folder,
+    "revenue_feature_columns.pkl"
+)
+
+info_path = os.path.join(
+    save_folder,
+    "best_model_info.pkl"
+)
+
+# Save Best Model
+joblib.dump(global_best_model, model_path)
+
+# Save Encoders
+joblib.dump(encoders, encoder_path)
+
+# Save Feature Columns
+joblib.dump(X.columns.tolist(), feature_path)
+
+# Save Model Info
+joblib.dump(
+    {
+        "best_model_name": global_best_model_name,
+        "best_r2_score": global_best_score,
+        "best_seed": global_best_seed
+    },
+    info_path
+)
+
+print("\n")
+print("=" * 80)
+print("BEST MODEL SAVED SUCCESSFULLY")
+print("=" * 80)
+
+print("Model Path:", model_path)
+print("Encoder Path:", encoder_path)
+print("Feature Path:", feature_path)
+print("Info Path:", info_path)

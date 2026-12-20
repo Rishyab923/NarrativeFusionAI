@@ -1,0 +1,278 @@
+/* ---------- GLOBAL ---------- */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Poppins", sans-serif;
+    background: #030311;
+}
+
+/* ---------- CONTAINER ---------- */
+.dashboard-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: linear-gradient(-45deg,
+            #030311,
+            #0f172a,
+            #1e293b,
+            #020617);
+    background-size: 400% 400%;
+    animation: bgMove 15s ease infinite;
+
+    padding: 30px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Background animation */
+@keyframes bgMove {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* ---------- FLOATING LIGHTS ---------- */
+.dashboard-container::before,
+.dashboard-container::after {
+    content: "";
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.5;
+}
+
+.dashboard-container::before {
+    background: #00f7ff;
+    top: -120px;
+    left: -120px;
+    animation: float1 10s infinite alternate;
+}
+
+.dashboard-container::after {
+    background: #ff00ff;
+    bottom: -120px;
+    right: -120px;
+    animation: float2 12s infinite alternate;
+}
+
+@keyframes float1 {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(80px);
+    }
+}
+
+@keyframes float2 {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-80px);
+    }
+}
+
+/* ---------- GLASS PANEL ---------- */
+.dashboard-glass {
+    width: 100%;
+    max-width: 1100px;
+    padding: 30px;
+    border-radius: 25px;
+
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(25px);
+
+    border: 1px solid rgba(255, 255, 255, 0.08);
+
+    color: white;
+
+    box-shadow:
+        0 0 40px rgba(0, 255, 255, 0.15),
+        0 0 80px rgba(255, 0, 255, 0.1);
+
+    animation: fadeIn 1s ease;
+}
+
+/* Fade */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ---------- HEADER ---------- */
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+/* Title */
+.dashboard-title {
+    font-size: 2.2rem;
+    margin: 0;
+
+    background: linear-gradient(90deg, #00f7ff, #ff00ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Email */
+.dashboard-email {
+    font-size: 0.9rem;
+    color: #bbb;
+}
+
+/* ---------- LOGOUT BUTTON ---------- */
+.logout-btn {
+    padding: 10px 20px;
+    border-radius: 25px;
+    border: none;
+
+    background: linear-gradient(45deg, #ff0040, #ff00ff);
+    color: white;
+
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.logout-btn:hover {
+    transform: scale(1.1);
+    box-shadow:
+        0 0 20px #ff0040,
+        0 0 40px #ff00ff;
+}
+
+/* ---------- GRID ---------- */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+/* ---------- CARD ---------- */
+.dashboard-card {
+    padding: 25px;
+    border-radius: 20px;
+
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(15px);
+
+    border: 1px solid rgba(255, 255, 255, 0.08);
+
+    cursor: pointer;
+    position: relative;
+
+    transition: all 0.4s ease;
+
+    box-shadow:
+        0 0 20px rgba(0, 255, 255, 0.1);
+}
+
+/* Hover */
+.dashboard-card:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow:
+        0 0 30px rgba(0, 255, 255, 0.4),
+        0 0 60px rgba(255, 0, 255, 0.2);
+}
+
+/* Emoji */
+.card-emoji {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+/* Title */
+.dashboard-card h3 {
+    margin: 10px 0 5px;
+    font-size: 1.3rem;
+}
+
+/* Desc */
+.dashboard-card p {
+    font-size: 0.9rem;
+    color: #ccc;
+}
+
+/* ---------- HIGHLIGHT CARD ---------- */
+.highlight {
+    border: 1px solid rgba(0, 255, 255, 0.4);
+
+    box-shadow:
+        0 0 25px rgba(0, 255, 255, 0.5),
+        0 0 60px rgba(255, 0, 255, 0.2);
+}
+
+/* Glow animation */
+.highlight::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+
+    background: linear-gradient(45deg,
+            transparent,
+            rgba(0, 255, 255, 0.2),
+            transparent);
+
+    opacity: 0;
+    transition: 0.4s;
+}
+
+.highlight:hover::before {
+    opacity: 1;
+}
+
+/* ---------- BADGE ---------- */
+.badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+
+    padding: 5px 10px;
+    border-radius: 20px;
+
+    font-size: 0.7rem;
+    font-weight: bold;
+
+    background: linear-gradient(45deg, #00f7ff, #ff00ff);
+    color: white;
+
+    box-shadow: 0 0 10px #00f7ff;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 768px) {
+    .dashboard-title {
+        font-size: 1.6rem;
+    }
+
+    .dashboard-header {
+        flex-direction: column;
+        gap: 15px;
+        align-items: flex-start;
+    }
+}

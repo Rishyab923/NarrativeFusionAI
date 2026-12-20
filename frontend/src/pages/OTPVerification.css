@@ -1,0 +1,214 @@
+/* ---------- GLOBAL ---------- */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Poppins", sans-serif;
+    background: #050510;
+}
+
+/* ---------- CONTAINER ---------- */
+.otp-container {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: linear-gradient(-45deg,
+            #050510,
+            #0f172a,
+            #1e293b,
+            #020617);
+    background-size: 400% 400%;
+    animation: bgAnimate 15s ease infinite;
+
+    position: relative;
+    overflow: hidden;
+}
+
+/* ---------- FLOATING LIGHTS ---------- */
+.otp-container::before,
+.otp-container::after {
+    content: "";
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.6;
+}
+
+.otp-container::before {
+    background: #00f7ff;
+    top: -100px;
+    left: -100px;
+    animation: floatA 10s infinite alternate ease-in-out;
+}
+
+.otp-container::after {
+    background: #ff00ff;
+    bottom: -100px;
+    right: -100px;
+    animation: floatB 12s infinite alternate ease-in-out;
+}
+
+/* ---------- GLASS CARD ---------- */
+.otp-glass {
+    width: 360px;
+    padding: 40px;
+    border-radius: 20px;
+
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(30px);
+
+    border: 1px solid rgba(255, 255, 255, 0.1);
+
+    text-align: center;
+    color: white;
+
+    box-shadow:
+        0 0 40px rgba(0, 255, 255, 0.2),
+        0 0 80px rgba(255, 0, 255, 0.1);
+
+    animation: fadeIn 1s ease;
+    transition: transform 0.4s ease;
+}
+
+.otp-glass:hover {
+    transform: scale(1.03);
+}
+
+/* ---------- TITLES ---------- */
+.otp-title {
+    font-size: 2.6rem;
+    font-weight: bold;
+    margin-bottom: 5px;
+
+    background: linear-gradient(90deg, #00f7ff, #8a2be2, #ff00ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.otp-subtitle {
+    margin-bottom: 10px;
+    color: #ccc;
+}
+
+.otp-desc {
+    font-size: 0.9rem;
+    color: #bbb;
+    margin-bottom: 25px;
+}
+
+/* ---------- INPUT ---------- */
+.otp-input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+
+    border-radius: 12px;
+    border: none;
+
+    background: rgba(255, 255, 255, 0.08);
+    color: white;
+    text-align: center;
+    font-size: 1.2rem;
+    letter-spacing: 5px;
+
+    outline: none;
+    transition: all 0.3s ease;
+
+    box-shadow: inset 0 0 8px rgba(255, 255, 255, 0.05);
+}
+
+.otp-input::placeholder {
+    color: #aaa;
+    letter-spacing: 2px;
+    font-size: 1rem;
+}
+
+.otp-input:focus {
+    transform: scale(1.04);
+    box-shadow:
+        0 0 12px #00f7ff,
+        0 0 25px #8a2be2;
+}
+
+/* ---------- BUTTON ---------- */
+.otp-btn {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+
+    border: none;
+    border-radius: 30px;
+
+    font-size: 1rem;
+    font-weight: bold;
+    color: white;
+
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    background: linear-gradient(45deg, #00f7ff, #8a2be2);
+}
+
+.otp-btn:hover {
+    transform: scale(1.1);
+    box-shadow:
+        0 0 25px #00f7ff,
+        0 0 50px #ff00ff;
+}
+
+.otp-btn:active {
+    transform: scale(0.97);
+}
+
+.otp-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* ---------- RESEND BUTTON ---------- */
+.otp-btn-resend {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 30px;
+
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: white;
+
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    background: transparent;
+}
+
+.otp-btn-resend:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.otp-btn-resend:active {
+    transform: scale(0.97);
+}
+
+.otp-btn-resend:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 480px) {
+    .otp-glass {
+        width: 90%;
+        padding: 25px;
+    }
+
+    .otp-title {
+        font-size: 2rem;
+    }
+}

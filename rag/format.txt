@@ -1,0 +1,226 @@
+========================================================
+RAG DATASET FORMAT DOCUMENTATION
+========================================================
+
+Project: Story_AI_3.0
+Module: RAG Music Recommendation / Retrieval System
+Dataset Name: musiccaps-public.csv
+
+========================================================
+ORIGINAL DATASET INFORMATION
+========================================================
+
+Total Rows:
+5522
+
+Original Columns:
+1. ytid
+2. start_s
+3. end_s
+4. audioset_positive_labels
+5. aspect_list
+6. caption
+7. author_id
+8. is_balanced_subset
+9. is_audioset_eval
+
+Description of Important Columns:
+
+ytid:
+Unique YouTube video ID.
+
+caption:
+Natural language music description containing:
+- instruments
+- mood
+- vocals
+- tempo
+- genre
+- environment
+- emotional tone
+
+aspect_list:
+List of extracted music characteristics.
+
+audioset_positive_labels:
+Google AudioSet labels for music/audio tagging.
+
+========================================================
+DATA PREPROCESSING PIPELINE
+========================================================
+
+Input File:
+musiccaps-public.csv
+
+Output File:
+musiccaps_text_youtube.csv
+
+Objective:
+Convert the original MusicCaps dataset into a simplified
+RAG-friendly dataset containing only:
+- text descriptions
+- corresponding YouTube links
+
+========================================================
+PREPROCESSING CODE
+========================================================
+
+import pandas as pd
+
+# Input and output paths
+input_path = r"D:\musiccaps-public.csv"
+output_path = r"D:\musiccaps_text_youtube.csv"
+
+# Load dataset
+df = pd.read_csv(input_path)
+
+# Create YouTube link column
+df["youtube_link"] = "https://www.youtube.com/watch?v=" + df["ytid"]
+
+# Select only required columns
+new_df = df[["caption", "youtube_link"]]
+
+# Rename columns
+new_df.columns = ["text", "youtube_link"]
+
+# Save processed dataset
+new_df.to_csv(output_path, index=False)
+
+print("✅ New dataset created at:", output_path)
+print(new_df.head())
+
+========================================================
+FINAL RAG DATASET FORMAT
+========================================================
+
+Dataset Name:
+musiccaps_text_youtube.csv
+
+Total Rows:
+5522
+
+Total Columns:
+2
+
+Columns:
+1. text
+2. youtube_link
+
+========================================================
+COLUMN DESCRIPTION
+========================================================
+
+text:
+Contains detailed natural language descriptions of music.
+
+Examples of information included:
+- instruments
+- vocal style
+- genre
+- tempo
+- mood
+- emotional tone
+- recording quality
+- rhythm
+- environment
+
+youtube_link:
+Direct YouTube URL generated using the ytid column.
+
+Format:
+https://www.youtube.com/watch?v=<ytid>
+
+========================================================
+EXAMPLE ROWS
+========================================================
+
+Row Example 1:
+
+text:
+The low quality recording features a ballad song that
+contains sustained strings, mellow piano melody and
+soft female vocal singing over it. It sounds sad and
+soulful, like something you would hear at Sunday services.
+
+youtube_link:
+https://www.youtube.com/watch?v=-0Gj8-vB1q4
+
+
+Row Example 2:
+
+text:
+This song features an electric guitar as the main
+instrument. The guitar plays a descending run in the
+beginning then plays an arpeggiated chord followed by
+a double stop hammer on to a higher note and a
+descending slide followed by a descending chord run.
+The percussion plays a simple beat using rim shots.
+The bass plays only one note on the first count of
+each bar. The piano plays backing chords. There are
+no voices in this song. The mood of this song is
+relaxing. This song can be played in a coffee shop.
+
+youtube_link:
+https://www.youtube.com/watch?v=-0SdAVK79lg
+
+========================================================
+RAG SYSTEM USAGE
+========================================================
+
+Purpose:
+The dataset is used for semantic music retrieval
+inside the RAG (Retrieval-Augmented Generation) system.
+
+Workflow:
+1. User enters music-related query
+2. Query is converted into embeddings
+3. Semantic similarity search is performed
+4. Most relevant music descriptions are retrieved
+5. Corresponding YouTube links are returned
+
+========================================================
+EMBEDDING MODEL
+========================================================
+
+Model:
+sentence-transformers/all-MiniLM-L6-v2
+
+Purpose:
+Generate semantic vector embeddings for:
+- music captions
+- user queries
+
+========================================================
+VECTOR DATABASE
+========================================================
+
+Storage Type:
+Pickle-based vector store
+
+Stored File:
+vector_store.pkl
+
+========================================================
+RETRIEVAL METHOD
+========================================================
+
+Retrieval Type:
+Semantic Similarity Search
+
+Similarity Technique:
+Cosine Similarity
+
+========================================================
+SYSTEM BENEFITS
+========================================================
+
+- Fast semantic music retrieval
+- Natural language understanding
+- Music recommendation capability
+- Context-aware search
+- AI-powered audio discovery
+- YouTube integration support
+
+========================================================
+END OF DOCUMENT
+========================================================

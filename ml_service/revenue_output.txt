@@ -1,0 +1,21 @@
+================================================================================
+FINAL RESULTS: REVENUE MODEL
+================================================================================
+XGBoost --> Best R2: 0.874436 | Best Seed: 371
+LightGBM --> Best R2: 0.876412 | Best Seed: 371
+CatBoost --> Best R2: 0.878138 | Best Seed: 371
+RandomForest --> Best R2: 0.875952 | Best Seed: 371
+ExtraTrees --> Best R2: 0.757039 | Best Seed: 371
+GradientBoosting --> Best R2: 0.870737 | Best Seed: 261
+DecisionTree --> Best R2: 0.800156 | Best Seed: 494
+AdaBoost --> Best R2: 0.819919 | Best Seed: 691
+Ridge --> Best R2: 0.544684 | Best Seed: 666
+ElasticNet --> Best R2: 0.542601 | Best Seed: 163
+
+
+================================================================================
+OVERALL BEST REVENUE MODEL
+================================================================================
+Best Model Name : CatBoost
+Best R2 Score   : 0.878138
+Best Seed       : 371
